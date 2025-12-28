@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register | Nyota Fund Kenya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="firebase-config.js"></script>
+</head>
+<body>
+<div class="background-wrapper">
+  <form id="registerForm">
+    <h2>📝 Validate your Details</h2>
+    <p><strong>Kindly submit the following requirements</strong></p>
+    <input type="text" placeholder="Full Name" id="fullname" required><br>
+    <input type="tel" placeholder="Phone Number" id="phone" required><br>
+    <input type="number" placeholder="ID Number" id="idnumber" required><br>
+    <input type="number" placeholder="Age" id="age" required><br>
+    <input type="text" placeholder="Occupation/Job" id="job" required><br>
+    <input type="text" placeholder="County" id="county" required><br>
+    <button type="submit">Submit & Continue</button>
+  </form>
+</div>
+
+<script>
+const registerForm = document.getElementById('registerForm');
+registerForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const userData = {
+    fullname: document.getElementById('fullname').value,
+    phone: document.getElementById('phone').value,
+    idnumber: document.getElementById('idnumber').value,
+    age: document.getElementById('age').value,
+    job: document.getElementById('job').value,
+    county: document.getElementById('county').value,
+    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  db.collection('users').doc(userData.phone).set(userData)
+    .then(() => { localStorage.setItem('userPhone', userData.phone); window.location.href = 'purpose.html'; })
+    .catch(error => alert("Error: " + error.message));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment | Nyota Fund Kenya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="firebase-config.js"></script>
+</head>
+<body>
+<div class="background-wrapper">
+  <h2>💳 Processing Fee Payment</h2>
+  <p>Hi <span id="username"></span>, complete your processing fee now to receive your fund.</p>
+
+  <div>
+    <img src="till_photo.png" alt="Till Payment" style="max-width:300px;width:100%;border-radius:10px;margin-bottom:10px;">
+  </div>
+
+  <ul>
+    <li><strong>Till Number:</strong> <span id="till">7950334</span> <button onclick="copyText('till')">Copy</button></li>
+    <li><strong>Fund Amount:</strong> Ksh <span id="fundAmount">-</span></li>
+    <li><strong>Processing Fee:</strong> Ksh <span id="processingFee">-</span></li>
+    <li><strong>Payment Type:</strong> Buy Goods</li>
+  </ul>
+
+  <input type="text" placeholder="Enter M-Pesa Transaction Code" id="mpesaCode" required>
+  <button onclick="submitPayment()">Submit Payment</button>
+
+  <h3>📌 How to Pay via M-Pesa</h3>
+  <ol>
+    <li>Open M-Pesa</li>
+    <li>Select Lipa na M-Pesa → Buy Goods and Services</li>
+    <li>Enter Till Number: 7950334</li>
+    <li>Enter the processing fee above</li>
+    <li>Enter M-Pesa PIN and confirm</li>
+    <li>Copy the transaction code/Mpesa Message and enter above</li>
+  </ol>
+</div>
+
+<script>
+function copyText(id){
+  navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=> alert("Copied!"));
+}
+
+window.onload = function(){
+  const userPhone = localStorage.getItem('userPhone');
+  if(!userPhone){ window.location.href='register.html'; return; }
+  db.collection('users').doc(userPhone).get().then(doc=>{
+    if(doc.exists){
+      document.getElementById('username').innerText = doc.data().fullname;
+      if(doc.data().selectedFund){
+        document.getElementById('fundAmount').innerText = doc.data().selectedFund.amount;
+        document.getElementById('processingFee').innerText = doc.data().selectedFund.fee;
+      }
+    }
+  });
+}
+
+function submitPayment(){
+  const mpesaCode = document.getElementById('mpesaCode').value.trim();
+  if(!mpesaCode) return alert("Enter transaction code/Mpesa message");
+  const userPhone = localStorage.getItem('userPhone');
+  db.collection('users').doc(userPhone).update({mpesaCode,paymentConfirmed:true})
+    .then(()=> alert("Payment submitted successfully!"))
+    .catch(err=> alert(err.message));
+}
+</script>
+</body>
+</html>

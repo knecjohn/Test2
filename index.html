@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome | Nyota Fund Kenya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="firebase-config.js"></script>
+</head>
+<body>
+<div class="background-wrapper">
+  <img src="header.png" alt="Nyota Fund Kenya" class="header-img">
+  <h1>Hi👋,Welcome to NYOTA FUND KENYA</h1>
+  <p>We are going to take you through some few questions before you receive your funds.</p>
+  <p><strong>Are you ready for that?</strong></p>
+
+  <button class="button" onclick="startProcess(true)">Yes</button>
+  <button class="button" onclick="startProcess(false)">No</button>
+</div>
+
+<script>
+function startProcess(answer){
+  if(answer){
+    window.location.href = 'register.html';
+  } else {
+    alert("You need to be ready to continue. Come back when ready!");
+  }
+}
+</script>
+</body>
+</html>

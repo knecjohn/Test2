@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Purpose | Nyota Fund Kenya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="firebase-config.js"></script>
+</head>
+<body>
+<div class="background-wrapper">
+  <form id="purposeForm">
+    <h2>📌 Purpose of Funds</h2>
+    <p><strong>What will be your main purpose after receiving your nyota funds?</strong></p>
+    <label><input type="radio" name="purpose" value="Start a business" required> Start a business</label>
+    <label><input type="radio" name="purpose" value="Top up a business"> Top up a business</label>
+    <label><input type="radio" name="purpose" value="Pay school fees"> Pay school fees</label>
+    <label><input type="radio" name="purpose" value="Pay bills"> Pay bills</label>
+    <label><input type="radio" name="purpose" value="Pay rent"> Pay rent</label>
+    <button type="submit">Continue</button>
+  </form>
+</div>
+
+<script>
+const purposeForm = document.getElementById('purposeForm');
+purposeForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const purpose = document.querySelector('input[name="purpose"]:checked').value;
+  const userPhone = localStorage.getItem('userPhone');
+  if(!userPhone){ alert("User not found."); return; }
+  db.collection('users').doc(userPhone).update({purpose})
+    .then(() => window.location.href = 'amount.html')
+    .catch(err => alert(err.message));
+});
+</script>
+</body>
+</html>

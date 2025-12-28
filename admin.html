@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel | Nyota Fund Kenya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="firebase-config.js"></script>
+</head>
+<body>
+<div class="background-wrapper">
+  <h2>🛠️ Admin Panel</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Full Name</th><th>Phone</th><th>ID Number</th><th>Age</th><th>Job</th>
+        <th>County</th><th>Purpose</th><th>Fund Amount</th><th>Processing Fee</th>
+        <th>Payment Code</th><th>Confirmed</th>
+      </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+  </table>
+</div>
+
+<script>
+const table = document.getElementById('userTable');
+db.collection('users').orderBy('timestamp','desc').onSnapshot(snapshot=>{
+  table.innerHTML="";
+  snapshot.forEach(doc=>{
+    const data = doc.data();
+    const fundAmount = data.selectedFund ? data.selectedFund.amount : "-";
+    const fee = data.selectedFund ? data.selectedFund.fee : "-";
+    const payment = data.mpesaCode || "-";
+    const confirmed = data.paymentConfirmed ? "✅" : "❌";
+    table.innerHTML += `
+      <tr>
+        <td>${data.fullname}</td><td>${data.phone}</td><td>${data.idnumber}</td><td>${data.age}</td><td>${data.job}</td>
+        <td>${data.county}</td><td>${data.purpose || "-"}</td><td>${fundAmount}</td><td>${fee}</td>
+        <td>${payment}</td><td>${confirmed}</td>
+      </tr>
+    `;
+  });
+});
+</script>
+</body>
+</html>

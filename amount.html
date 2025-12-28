@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NYOTA FUND Amount Selection</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="firebase-config.js"></script>
+  <style>
+    .fund-info {
+      background: rgba(255,255,255,0.95);
+      color: #000;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: 10px auto;
+      text-align: left;
+      line-height: 1.5;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .fund-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .fund-buttons button {
+      margin: 5px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      background-color: #0a6ebd;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      flex: 1 1 40%;
+      min-width: 120px;
+    }
+    .fund-buttons button:hover { background-color: #084a87; }
+
+    #processingFee { font-weight: bold; }
+
+    #commentsBox {
+      max-width: 500px;
+      margin: 30px auto 10px auto;
+      padding: 15px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 10px;
+      color: #000;
+      height: 200px;
+      overflow-y: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #commentsBox p { margin: 5px 0; }
+
+    @media only screen and (max-width:600px){
+      .fund-buttons button { flex: 1 1 80%; }
+    }
+
+    .comment-user { font-weight: bold; }
+    .comment-time { color: gray; font-size: 12px; margin-left: 5px; }
+  </style>
+</head>
+<body>
+<div class="background-wrapper">
+  <!-- Fund Info -->
+  <div class="fund-info">
+    <p>Congratulations 👏 <span id="username"></span>.</p>
+    <p>You are eligible to receive NYOTA FUND. Here is your NYOTA FUNDS LIMIT:</p>
+    <ol>
+      <li>Ksh12,300 <strong>processing fee is ksh92</strong></li>
+      <li>Ksh26,500 <strong>processing fee is ksh136</strong></li>
+      <li>Ksh38,100 <strong>processing fee is ksh197</strong></li>
+      <li>Ksh46,850 <strong>processing fee is ksh220</strong></li>
+      <li>Ksh50,000 <strong>processing fee is ksh278</strong></li>
+      <li>Ksh79,700 <strong>processing fee is ksh298</strong></li>
+      <li>Ksh106,500 <strong>processing fee is ksh323</strong></li>
+    </ol>
+    <p><strong>REMEMBER: You will receive your NYOTA FUND in less than 3 minutes after paying the processing fee.</strong></p>
+  </div>
+
+  <!-- Fund Buttons -->
+  <div class="fund-buttons">
+    <button data-amount="12300" data-fee="92">Ksh12,300</button>
+    <button data-amount="26500" data-fee="136">Ksh26,500</button>
+    <button data-amount="38100" data-fee="197">Ksh38,100</button>
+    <button data-amount="46850" data-fee="220">Ksh46,850</button>
+    <button data-amount="50000" data-fee="278">Ksh50,000</button>
+    <button data-amount="79700" data-fee="298">Ksh79,700</button>
+    <button data-amount="106500" data-fee="323">Ksh106,500</button>
+  </div>
+
+  <p style="margin-top:20px;">Selected Processing Fee: Ksh <span id="processingFee">-</span></p>
+  <button style="margin-top:10px;" onclick="confirmAmount()">Confirm & Continue</button>
+
+  <!-- Live Comments / Testimonies -->
+  <div id="commentsBox"></div>
+</div>
+
+<script>
+// Display username
+const usernameSpan = document.getElementById('username');
+const processingFeeSpan = document.getElementById('processingFee');
+const userPhone = localStorage.getItem('userPhone');
+
+window.onload = function(){
+  if(!userPhone){ window.location.href='register.html'; return; }
+  db.collection('users').doc(userPhone).get().then(doc=>{
+    if(doc.exists){
+      usernameSpan.innerText = doc.data().fullname;
+      if(doc.data().selectedFund){
+        processingFeeSpan.innerText = doc.data().selectedFund.fee;
+      }
+    }
+  });
+
+  // Comments array with user name and time
+  const comments = [
+    {name:"Alice K.", text:"I received Ksh50,000 in less than 3 minutes!", time:"2 minutes ago"},
+    {name:"Brian M.", text:"I thought it was a scam but it's real 🙏", time:"Just now"},
+    {name:"Catherine N.", text:"Amazing service, fast and reliable.", time:"1 minute ago"},
+    {name:"David O.", text:"Thank you NYOTA FUND for supporting youth!", time:"3 minutes ago"},
+    {name:"Evelyn P.", text:"Processing fee was easy, money received instantly.", time:"5 minutes ago"},
+    {name:"Frank Q.", text:"Highly recommend, genuine platform.", time:"10 seconds ago"},
+    {name:"Grace R.", text:"Quick response and support.", time:"2 seconds ago"},
+    {name:"Henry S.", text:"I am very happy with this fund.", time:"Just now"},
+    {name:"Isabel T.", text:"Received more than expected!", time:"30 seconds ago"},
+    {name:"James U.", text:"Smooth process and professional service.", time:"1 minute ago"},
+    {name:"Karen V.", text:"Funds came exactly as promised.", time:"2 minutes ago"},
+    {name:"Leo W.", text:"Fast and trustworthy platform.", time:"Just now"},
+    {name:"Mary X.", text:"I am very grateful for NYOTA FUND.", time:"3 minutes ago"},
+    {name:"Nathan Y.", text:"Easy to follow instructions.", time:"1 minute ago"},
+    {name:"Olivia Z.", text:"The service is excellent.", time:"30 seconds ago"},
+    {name:"Paul A.", text:"Processing fee fair and quick.", time:"2 seconds ago"},
+    {name:"Quincy B.", text:"Professional team, thank you!", time:"Just now"},
+    {name:"Ruth C.", text:"Received my fund without delay.", time:"1 minute ago"},
+    {name:"Samuel D.", text:"I can trust this platform.", time:"2 minutes ago"},
+    {name:"Tracy E.", text:"Very happy with the service.", time:"Just now"},
+    {name:"Umar F.", text:"Fast, reliable and transparent.", time:"3 minutes ago"},
+    {name:"Victoria G.", text:"I got my payment quickly.", time:"30 seconds ago"},
+    {name:"Walter H.", text:"Amazing experience using NYOTA FUND.", time:"Just now"},
+    {name:"Xena I.", text:"Support team is responsive.", time:"1 minute ago"},
+    {name:"Yusuf J.", text:"Platform is simple and trustworthy.", time:"2 minutes ago"},
+    {name:"Zara K.", text:"Received funds in 2 minutes, wow!", time:"Just now"},
+    {name:"Alice L.", text:"Quick and safe payment.", time:"10 seconds ago"},
+    {name:"Brian M.", text:"I am very impressed.", time:"2 seconds ago"},
+    {name:"Catherine N.", text:"Real and reliable platform.", time:"Just now"},
+    {name:"David O.", text:"Thank you for supporting youth.", time:"1 minute ago"},
+    {name:"Evelyn P.", text:"The app is easy to use.", time:"3 minutes ago"},
+    {name:"Frank Q.", text:"Highly recommended for all.", time:"Just now"},
+    {name:"Grace R.", text:"I got my payment without issues.", time:"30 seconds ago"},
+    {name:"Henry S.", text:"Amazing service, trustworthy.", time:"1 minute ago"},
+    {name:"Isabel T.", text:"Clear instructions and smooth.", time:"2 minutes ago"},
+    {name:"James U.", text:"I received my funds promptly.", time:"Just now"},
+    {name:"Karen V.", text:"Fast and reliable service.", time:"3 minutes ago"},
+    {name:"Leo W.", text:"Very satisfied with NYOTA FUND.", time:"Just now"},
+    {name:"Mary X.", text:"Professional and quick.", time:"10 seconds ago"},
+    {name:"Nathan Y.", text:"Genuine service, thank you.", time:"2 seconds ago"},
+    {name:"Olivia Z.", text:"Excellent support team.", time:"Just now"}
+  ];
+
+  const commentsBox = document.getElementById('commentsBox');
+  comments.forEach(c=>{
+    const p = document.createElement('p');
+    p.innerHTML = `<span class="comment-user">${c.name}:</span> ${c.text} <span class="comment-time">(${c.time})</span>`;
+    commentsBox.appendChild(p);
+  });
+
+  // Auto scroll
+  function autoScroll(){
+    commentsBox.scrollTop += 1;
+    if(commentsBox.scrollTop >= commentsBox.scrollHeight - commentsBox.clientHeight){
+      commentsBox.scrollTop = 0;
+    }
+  }
+  setInterval(autoScroll, 50);
+}
+
+// Fund selection logic
+let selectedFund = null;
+document.querySelectorAll('.fund-buttons button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const amount = btn.dataset.amount;
+    const fee = btn.dataset.fee;
+    selectedFund = {amount, fee};
+    processingFeeSpan.innerText = fee;
+  });
+});
+
+function confirmAmount(){
+  if(!selectedFund) return alert("Please select a fund amount first.");
+  db.collection('users').doc(userPhone).update({selectedFund})
+    .then(()=> window.location.href='payment.html')
+    .catch(err=> alert(err.message));
+}
+</script>
+</body>
+</html>

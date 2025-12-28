@@ -1,0 +1,150 @@
+/* ---------- General Page Settings ---------- */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background-color: #006400; /* Deep Green Background */
+  scroll-behavior: smooth;
+}
+
+a {
+  color: #0a6ebd;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Wrappers for all pages ---------- */
+.background-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ---------- Forms ---------- */
+form {
+  background: rgba(255, 255, 255, 0.95);
+  color: #000;
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+form input[type="text"],
+form input[type="tel"],
+form input[type="number"],
+form input[type="password"],
+form select {
+  width: 90%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+form label {
+  font-size: 16px;
+  display: block;
+  margin: 8px 0;
+  text-align: left;
+}
+
+/* ---------- Buttons ---------- */
+button, .button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin: 10px 5px 0 5px;
+  border-radius: 8px;
+  background-color: #0a6ebd;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover, .button:hover {
+  background-color: #084a87;
+}
+
+/* ---------- Comments Box ---------- */
+#commentsBox {
+  width: 100%;
+  max-width: 400px;
+  height: 200px;
+  background: rgba(255,255,255,0.95);
+  color: #000;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 20px 0;
+  overflow-y: auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#commentsBox p {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+/* ---------- Tables (Admin Panel) ---------- */
+table {
+  width: 95%;
+  max-width: 1000px;
+  border-collapse: collapse;
+  margin: 15px auto;
+  background: rgba(255,255,255,0.95);
+  color: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+th, td {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+th {
+  background-color: #0a6ebd;
+  color: white;
+  font-size: 16px;
+}
+
+/* ---------- Header Images ---------- */
+.header-img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Responsive Media Queries ---------- */
+@media only screen and (max-width: 600px) {
+  form, #commentsBox, table {
+    width: 95%;
+  }
+
+  .header-img {
+    max-width: 90%;
+  }
+
+  button, .button {
+    width: 90%;
+    font-size: 16px;
+    margin: 10px 0;
+  }
+}
